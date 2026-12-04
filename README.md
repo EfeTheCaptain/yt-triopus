@@ -184,6 +184,8 @@ A single run goes through five stages.
 4. Wait and poll. Master waits on workers, polling the disk every 5 seconds for per-worker progress.
 5. Verify. Rescan the disk. Every requested ID must now exist; missing ones go to `FAILED.txt` with the yt-dlp error. Print `Verified on disk: N/M`.
 
+The startup checkup also compares the local `yt-dlp` version against the latest release on GitHub. If it is behind, the checkup prints `! yt-dlp outdated` and, after the checkup, asks `Update yt-dlp to <latest> now? [y/N]` -- Enter keeps the current version, `y` updates and continues. This prevents the stale-`yt-dlp` failure where YouTube only offers image formats. `-SkipCheckup` skips the check and the prompt.
+
 Do not remove `--flat-playlist` from enumeration. Removing it makes enumeration
 silent for minutes and does not increase the count.
 
@@ -216,6 +218,7 @@ silent for minutes and does not increase the count.
   already-downloaded videos may see imbalance.
 - Quality is not encoded in the filename, so a stale low-res file is not
   re-fetched automatically.
+- The launch update check needs one GitHub lookup; if GitHub is unreachable it prints `! yt-dlp update check failed` and continues without updating.
 
 ## License
 

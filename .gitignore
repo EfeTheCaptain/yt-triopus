@@ -1,0 +1,19 @@
+# Binaries (download via REQUIREMENTS.txt)
+*.exe
+
+# Runtime state
+cookie.txt
+FAILED.txt
+downloaded.txt
+chunk_*.txt
+chunk_*_map.txt
+worker*.log
+worker*.err
+bgutil.log
+bgutil.log.err
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk

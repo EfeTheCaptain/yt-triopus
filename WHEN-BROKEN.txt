@@ -46,6 +46,7 @@ Every launch prints a checkup before downloading:
       + cookies (firefox)
       + bgutil (PO token via HTTP)
       + JS runtime (deno)
+      + yt-dlp up to date
 
 Read the X and ! lines first.
 
@@ -62,6 +63,7 @@ downloads fine
 ! bgutil not seen -> age-restricted content fails; normal
 downloads fine
 ! deno not seen -> age-restricted content may fail
+! yt-dlp outdated -> a newer yt-dlp exists; the script offers to update after the checkup (type y). A stale yt-dlp causes 'Requested format is not available / only images'.
 
 If every line is + (green), skip steps 1-2 and go straight to step 3.
 
@@ -849,7 +851,7 @@ Do close your browser fully before running (cookie locking).
 Do verify all three blockers for age-gated content simultaneously.
 Do trust yt-dlp's -v --simulate output over any TCP port check.
 Do trust "Verified on disk: N/M" over any other success message.
-Do keep yt-dlp updated (.\yt-dlp.exe -U) after YouTube page changes.
+Do keep yt-dlp updated (.\yt-dlp.exe -U) after YouTube page changes. -- the script now also checks at launch and offers to update (type y).
 Do press Ctrl+C (not X) to stop a run cleanly.
 Do check bgutil.log and bgutil.log.err if bgutil misbehaves.
 

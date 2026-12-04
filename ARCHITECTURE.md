@@ -122,6 +122,10 @@ Safe in every locale; no downside elsewhere. Five sites in the script:
 `Get-OnDiskIds`, the `.txt` branch URL regex, the enumeration foreach, the
 `-DebugEnum` block, and the worker `ERROR:` parser.
 
+## yt-dlp version check at launch
+
+A stale `yt-dlp` is the top cause of the "Requested format is not available / only images" failure: YouTube ships a new player, the bundled challenge solver crashes, and no stream formats are offered. Rather than waiting for the user to notice, the checkup compares the local version to the latest GitHub release and prints `+ yt-dlp up to date` or `! yt-dlp outdated`. When behind, the script asks `Update yt-dlp to <latest> now? [y/N]` after the checkup; default is No (Enter skips), `y` runs `yt-dlp -U` and continues. The lookup is folded into the existing checkup job, so it adds no wait. If GitHub is unreachable it warns `! yt-dlp update check failed` and continues. `-SkipCheckup` skips both.
+
 ## What must never change
 
 Carried over from hard-won debugging; do not regress these:
@@ -138,3 +142,4 @@ Carried over from hard-won debugging; do not regress these:
 - Do not use `--cookies-from-browser` with Chromium browsers on Windows
   (App-Bound Encryption, hard wall).
 - Do not trust `downloaded.txt` (legacy, ignored by current script).
+- The launch version check must stay default-No (Enter skips the update) and must not block the run when GitHub is unreachable.

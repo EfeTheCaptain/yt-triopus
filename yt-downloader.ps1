@@ -67,6 +67,7 @@ function Get-OnDiskIds {
 
 function Test-Environment {
     $issues=@(); $warnings=@(); $oks=@()
+    $script:YtdlpLatest = $null
 
     # 1. Binaries
     foreach($b in @(
@@ -159,6 +160,26 @@ function Test-Environment {
             Remove-Job $job -Force -EA SilentlyContinue
             $warnings += 'plugin verification timed out (15s) - bgutil may be slow'
         }
+    }
+
+    # 6. yt-dlp version check
+    try{
+        $local = $null
+        $latest = $null
+        $local = (& $YtDlp --version 2>$null).Trim()
+        $latest = (Invoke-RestMethod -Uri 'https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest' -Headers @{'User-Agent'='yt-triopus'} -TimeoutSec 6).tag_name.Trim()
+        if($local -and $latest){
+            if($local -ne $latest){
+                $script:YtdlpLatest = $latest
+                $warnings += "yt-dlp outdated (have $local, latest $latest)"
+            } else {
+                $oks += 'yt-dlp up to date'
+            }
+        } else {
+            $warnings += 'yt-dlp update check failed (could not reach GitHub)'
+        }
+    } catch{
+        $warnings += 'yt-dlp update check failed (could not reach GitHub)'
     }
 
     # Report
@@ -430,6 +451,13 @@ try {
             Write-Host "Fix the items marked X above before downloading." -Fore Red
             Write-Host "See WHEN-BROKEN.txt for what each one means." -Fore Red
             return
+        }
+    }
+
+    if($script:YtdlpLatest){
+        $ans = Read-Host "Update yt-dlp to $($script:YtdlpLatest) now? [y/N]"
+        if($ans -match '^\s*[yY]\s*$'){
+            & $YtDlp -U
         }
     }
 
